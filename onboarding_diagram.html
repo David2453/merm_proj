@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Flow - Mermaid Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 100%);
+            color: #fff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .diagram-wrapper {
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow-x: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .nav-btn:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Onboarding Flow Diagram</h1>
+        <p class="subtitle">Business Recommendation System - Agent Architecture</p>
+        
+        <div class="nav-buttons">
+            <a href="onboarding_diagram.html" class="nav-btn">📍 Onboarding Flow</a>
+            <a href="simulation_diagram.html" class="nav-btn">💼 Simulation Flow</a>
+        </div>
+
+        <div class="diagram-wrapper">
+            <div class="mermaid">
+graph TB
+    subgraph "📍 INPUT LAYER - Onboarding"
+        ON_I1[User Location<br/>lat, lng]
+        ON_I2[User Preferences<br/>industry, budget]
+    end
+    
+    subgraph "🔍 DATA COLLECTION LAYER"
+        ON_D1[Census Service<br/>analyze_area]
+        ON_D2[Detailed Analysis Service<br/>analyze_area_detailed]
+        ON_D3[Business Survival Service<br/>get_survival_rates]
+    end
+    
+    subgraph "🤖 RECOMMENDATION AGENTS"
+        ON_A1[Demographics Agent<br/>population, income analysis]
+        ON_A2[Industry Agent<br/>industry fit scoring]
+        ON_A3[Lifestyle Agent<br/>customer lifestyle matching]
+        ON_A4[Aggregator Agent<br/>combine & rank recommendations]
+    end
+    
+    subgraph "📤 OUTPUT LAYER - Onboarding"
+        ON_O1[Top 3 Business<br/>Recommendations]
+        ON_O2[Market Analysis<br/>per recommendation]
+        ON_O3[Success Probability<br/>per recommendation]
+    end
+    
+    ON_I1 --> ON_D1
+    ON_I1 --> ON_D2
+    ON_I2 --> ON_D3
+    
+    ON_D1 --> ON_A1
+    ON_D2 --> ON_A1
+    ON_D1 --> ON_A2
+    ON_D3 --> ON_A2
+    ON_D1 --> ON_A3
+    ON_D2 --> ON_A3
+    
+    ON_A1 --> ON_A4
+    ON_A2 --> ON_A4
+    ON_A3 --> ON_A4
+    
+    ON_A4 --> ON_O1
+    ON_A4 --> ON_O2
+    ON_A4 --> ON_O3
+    
+    style ON_I1 fill:#1e3a8a
+    style ON_I2 fill:#1e3a8a
+    style ON_A4 fill:#7c2d12
+    style ON_O1 fill:#166534
+            </div>
+        </div>
+
+        <footer>
+            <p>Mermaid Diagram Renderer • Generated with ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'dark',
+            themeVariables: {
+                primaryColor: '#1e3a8a',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#60a5fa',
+                lineColor: '#64748b',
+                secondaryColor: '#334155',
+                tertiaryColor: '#475569'
+            }
+        });
+    </script>
+</body>
+</html>

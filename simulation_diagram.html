@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation Flow - Mermaid Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 100%);
+            color: #fff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .diagram-wrapper {
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow-x: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .nav-btn:hover {
+            background: rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        .nav-btn.active {
+            background: rgba(59, 130, 246, 0.4);
+            border-color: #60a5fa;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Simulation Flow Diagram</h1>
+        <p class="subtitle">Monthly Business Simulation - Agent Architecture</p>
+        
+        <div class="nav-buttons">
+            <a href="onboarding_diagram.html" class="nav-btn">📍 Onboarding Flow</a>
+            <a href="simulation_diagram.html" class="nav-btn active">💼 Simulation Flow</a>
+        </div>
+
+        <div class="diagram-wrapper">
+            <div class="mermaid">
+graph TB
+    subgraph "📥 INPUT LAYER - Simulation"
+        SIM_I1[Player Decisions<br/>pricing, marketing,<br/>quality, wages]
+        SIM_I2[Previous Month State<br/>revenue, profit,<br/>customers, cashBalance]
+        SIM_I3[External Data<br/>census, survival,<br/>trends from backend]
+    end
+    
+    subgraph "🎯 PHASE 1: CONTEXT LAYER"
+        SIM_P1[Market Context Agent<br/>industry saturation,<br/>economic climate,<br/>survival benchmark]
+    end
+    
+    subgraph "🌍 PHASE 2: EXTERNAL FACTORS LAYER - Parallel"
+        SIM_P2A[Events Agent<br/>Monte Carlo event<br/>selection, impact<br/>calculation]
+        SIM_P2B[Trends Agent<br/>Google Trends analysis,<br/>sentiment scoring,<br/>momentum detection]
+    end
+    
+    subgraph "💼 PHASE 3: MARKET DYNAMICS LAYER - Parallel"
+        SIM_P3A[Supplier Agent<br/>utilities costs,<br/>COGS calculation,<br/>volume discounts]
+        SIM_P3B[Competition Agent<br/>competitor count,<br/>HHI index,<br/>pricing pressure]
+        SIM_P3C[Employee Agent<br/>turnover rate,<br/>replacement costs,<br/>productivity impact]
+    end
+    
+    subgraph "👥 PHASE 4: CUSTOMER LAYER - Sequential"
+        SIM_P4[Customer Behavior Agent<br/>Bass diffusion model,<br/>churn calculation,<br/>revenue generation,<br/>CLV analysis]
+    end
+    
+    subgraph "💰 PHASE 5: FINANCIAL LAYER - Parallel"
+        SIM_P5A[Financial Agent<br/>P&L statement,<br/>cash flow,<br/>forecasting,<br/>break-even]
+        SIM_P5B[Report Agent<br/>executive summary,<br/>survival scorecard,<br/>recommendations]
+    end
+    
+    subgraph "📤 OUTPUT LAYER - Simulation"
+        SIM_O1[Monthly Financial<br/>Statement]
+        SIM_O2[Customer Metrics<br/>& Growth]
+        SIM_O3[Executive Report<br/>& Recommendations]
+        SIM_O4[Survival Score<br/>& Risk Assessment]
+        SIM_O5[Updated State<br/>for next month]
+    end
+
+    SIM_I1 --> SIM_P4
+    SIM_I2 --> SIM_P1
+    SIM_I2 --> SIM_P4
+    SIM_I2 --> SIM_P5A
+    SIM_I3 --> SIM_P1
+    
+    SIM_P1 --> SIM_P2A
+    SIM_P1 --> SIM_P2B
+    
+    SIM_P1 --> SIM_P3A
+    SIM_P1 --> SIM_P3B
+    SIM_P1 --> SIM_P3C
+    
+    SIM_P2A --> SIM_P4
+    SIM_P2B --> SIM_P4
+    SIM_P3A --> SIM_P4
+    SIM_P3B --> SIM_P4
+    SIM_P3C --> SIM_P4
+    
+    SIM_P4 --> SIM_P5A
+    SIM_P4 --> SIM_P5B
+    
+    SIM_P1 --> SIM_P5B
+    SIM_P2A --> SIM_P5B
+    SIM_P2B --> SIM_P5B
+    SIM_P3A --> SIM_P5B
+    SIM_P3B --> SIM_P5B
+    SIM_P3C --> SIM_P5B
+    
+    SIM_P5A --> SIM_O1
+    SIM_P5A --> SIM_O5
+    SIM_P4 --> SIM_O2
+    SIM_P5B --> SIM_O3
+    SIM_P5B --> SIM_O4
+    
+    style SIM_I1 fill:#1e3a8a
+    style SIM_I2 fill:#1e3a8a
+    style SIM_I3 fill:#1e3a8a
+    style SIM_P1 fill:#7c2d12
+    style SIM_P4 fill:#831843
+    style SIM_O1 fill:#166534
+    style SIM_O3 fill:#166534
+            </div>
+        </div>
+
+        <footer>
+            <p>Mermaid Diagram Renderer • Generated with ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'dark',
+            themeVariables: {
+                primaryColor: '#1e3a8a',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#60a5fa',
+                lineColor: '#64748b',
+                secondaryColor: '#334155',
+                tertiaryColor: '#475569'
+            }
+        });
+    </script>
+</body>
+</html>
